@@ -1,0 +1,16 @@
+{
+    "name":  "iprogress",
+    "version":  "0.1.0",
+    "platform":  "windows-x64",
+    "entry":  "SKILL.md",
+    "bin":  "bin/win-x64",
+    "sdk":  {
+                "typescript":  "sdk/typescript",
+                "python":  "sdk/python"
+            },
+    "sha256":  {
+                   "iprogressd.exe":  "5f6879132aeafb7a74bdff171b6800eedc27d9956581731c6d1e3e4e7920133c",
+                   "iprogress.exe":  "6d5bbad0c0ba9e67c38f0fd577deb2f4e03ddc97843c82535d5613273d5a1477",
+                   "iprogress-viewer.exe":  "2a850ebc9d60f409bff04bacd30464d8295645b84341e7fd20a8fbd9a063b0d7"
+               }
+}

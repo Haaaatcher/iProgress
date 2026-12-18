@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "event_id": "4f6f4b40-0f5d-4a25-9a8e-4d9a2b1c0e04",
+  "run_id": "demo-run-001",
+  "type": "run.completed",
+  "timestamp": "2026-12-11T10:00:07Z",
+  "message": "Documentation site built",
+  "progress": {
+    "current": 10,
+    "total": 10,
+    "unit": "pages"
+  }
+}

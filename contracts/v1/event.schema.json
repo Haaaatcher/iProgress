@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iprogress.local/contracts/v1/event.schema.json",
+  "title": "iProgress event",
+  "description": "A single progress event sent by an SDK to POST /v1/events. Version 1 of the wire contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "event_id",
+    "run_id",
+    "type",
+    "timestamp",
+    "message"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Globally unique ID used for idempotent delivery."
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Caller-chosen run identifier. All events for one run share it."
+    },
+    "type": {
+      "enum": [
+        "run.started",
+        "progress.updated",
+        "log",
+        "run.completed",
+        "run.failed"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339 timestamp with timezone."
+    },
+    "message": {
+      "type": "string",
+      "maxLength": 4096,
+      "description": "Human-readable message. For run.started this is the run title."
+    },
+    "progress": {
+      "$ref": "#/$defs/progress"
+    },
+    "data": {
+      "type": "object",
+      "description": "Optional structured payload owned by the producer."
+    }
+  },
+  "$defs": {
+    "progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "current": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Omit for indeterminate progress."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Display unit, for example files, pages or steps."
+        }
+      }
+    }
+  }
+}

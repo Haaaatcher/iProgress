@@ -1,0 +1,23 @@
+# Rust
+/target/
+
+# TypeScript
+node_modules/
+sdk/typescript/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local agent Skill installs
+.agents/
+skills-lock.json
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo

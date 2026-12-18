@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "event_id": "4f6f4b40-0f5d-4a25-9a8e-4d9a2b1c0e05",
+  "run_id": "demo-run-001",
+  "type": "run.failed",
+  "timestamp": "2026-12-11T10:00:08Z",
+  "message": "Build failed: link check found 2 broken links"
+}

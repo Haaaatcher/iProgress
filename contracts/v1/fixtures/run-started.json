@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "event_id": "4f6f4b40-0f5d-4a25-9a8e-4d9a2b1c0e01",
+  "run_id": "demo-run-001",
+  "type": "run.started",
+  "timestamp": "2026-12-11T10:00:00Z",
+  "message": "Build documentation site",
+  "progress": {
+    "current": 0,
+    "total": 10,
+    "unit": "pages"
+  },
+  "data": {
+    "source": "contract-fixture"
+  }
+}
