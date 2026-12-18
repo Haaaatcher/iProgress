@@ -1,8 +1,37 @@
 # iProgress
 
+[![Rust](https://img.shields.io/badge/Rust-2024-black?logo=rust)](https://www.rust-lang.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-22%2B-5FA04E?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?logo=windows)](https://github.com/Haaaatcher/iProgress)
+
+> 为 AI 生成的批量程序提供本机实时进度显示、Agent Skill 约束与只读校验。
+
 AI 生成的程序通过 SDK 上报进度，`iprogressd` 在内存中维护运行状态，独立顶层窗口 `iprogress-viewer` 实时显示。Agent Skill 在编码阶段确保批量程序使用 SDK 包装、上报进度并启动本地服务；`iprogress` 负责启动服务和只读校验。MVP 不引入 MCP 层。
 
-这是 MVP 的可运行实现，范围对齐 [`docs/MVP-TECHNICAL-DESIGN.md`](docs/MVP-TECHNICAL-DESIGN.md)。
+> [!NOTE]
+> 这是 MVP 的可运行实现，范围对齐 [`docs/MVP-TECHNICAL-DESIGN.md`](docs/MVP-TECHNICAL-DESIGN.md)。
+
+## 特性
+
+- **本机运行**：服务只监听 `127.0.0.1:43127`，不依赖云端或数据库。
+- **零依赖 SDK**：TypeScript SDK（Node.js 22+）零运行时依赖；Python SDK（Python 3.11+）仅使用标准库。
+- **独立进度窗口**：Windows 10/11 置顶悬浮卡片，最多同时显示 3 个活动任务，无 `total` 时显示不确定进度。
+- **Agent 友好**：Skill 负责编码期接入约束，`iprogress` CLI 负责启动服务与只读校验；不提供 MCP server。
+- **可靠上报**：256 项有界队列、失败重试、按 `event_id` 幂等，服务不可用时不向业务程序抛错。
+
+## 架构
+
+```mermaid
+flowchart LR
+  App["生成程序"] --> SDK["TS / Python SDK"]
+  SDK -->|"HTTP：上报事件"| Service["iprogressd<br/>状态与 HTTP API"]
+  Agent["Agent<br/>OpenCode / Claude Code"] --> Skill["iProgress Skill<br/>编码期接入约束"]
+  Skill -->|"shell"| CLI["iprogress"]
+  CLI -->|"HTTP：查询 / 启动服务"| Service
+  Service -->|"SSE：实时状态"| Viewer["iprogress-viewer<br/>独立 UI 主显示"]
+  Host["未来宿主插件"] -.->|"snapshot + UI lease"| Service
+```
 
 ## 组件
 
@@ -19,6 +48,8 @@ AI 生成的程序通过 SDK 上报进度，`iprogressd` 在内存中维护运�
 | `scripts` | Skill 打包、CLI/SSE smoke 与端到端验收脚本 |
 
 ## 快速开始
+
+前置要求：Rust 工具链、Node.js 22+、Python 3.11+（可选），以及 Windows 10/11（用于独立 viewer）。
 
 ```powershell
 # 1. 构建
@@ -61,6 +92,8 @@ npm test      # 编译 + 单元测试 + 契约 fixture
 npm run demo
 ```
 
+更多细节见 [`sdk/typescript/README.md`](sdk/typescript/README.md)。
+
 ### Python
 
 ```python
@@ -78,7 +111,10 @@ python -m unittest discover -s tests -v
 python examples/demo.py
 ```
 
-SDK 不启动服务；请先运行 `iprogressd`，或使用 `iprogress`（它会自动启动服务）。
+更多细节见 [`sdk/python/README.md`](sdk/python/README.md)。
+
+> [!IMPORTANT]
+> SDK 不启动服务；请先运行 `iprogressd`，或使用 `iprogress`（它会自动启动服务）。
 
 ## HTTP API
 
@@ -94,7 +130,7 @@ SDK 不启动服务；请先运行 `iprogressd`，或使用 `iprogress`（它会
 | `GET /v1/ui-snapshot` | UI 快照（运行列表 + 有效 host lease） |
 | `POST /v1/ui-clients/lease` | 宿主插件续租，`{host, client_id, ttl_seconds}`，TTL 1–10 秒 |
 
-事件类型：`run.started`、`progress.updated`、`log`、`run.completed`、`run.failed`。每个 run 必须以 `run.started` 开始；结束后拒绝新事件。契约见 `contracts/v1/event.schema.json`。
+事件类型：`run.started`、`progress.updated`、`log`、`run.completed`、`run.failed`。每个 run 必须以 `run.started` 开始；结束后拒绝新事件。契约见 [`contracts/v1/event.schema.json`](contracts/v1/event.schema.json)。
 
 ## CLI 与 Skill
 
@@ -131,7 +167,7 @@ $cli = Join-Path $skill "bin\win-x64\iprogress.exe"
 
 `events` 的 JSON 输出包含 `total` 和 `truncated`，agent 可以判断是否截断。`--no-start` 用于诊断“服务未启动”的情况。
 
-### 产物目录
+### Skill 产物与安装
 
 `skills/iprogress` 本身就是完整产物，不需要安装脚本：
 
@@ -191,6 +227,7 @@ pip install -e "$skill\sdk\python"           # Python
 安装并重载 agent 后，让它写或改一个批量程序，例如：
 
 > “写一个脚本，把 data 目录下所有 CSV 导入数据库，并显示进度。”
+>
 > “这个批量爬取脚本运行很久，加上进度显示。”
 
 Skill 的预期行为：
@@ -242,8 +279,19 @@ Skill 的预期行为：
 
 ## 边界与限制
 
-- 内存存储；服务重启后清空。数据目录 token 受当前 OS 用户目录权限保护。
+> [!WARNING]
+> 状态仅保存在内存中，服务重启后运行记录会丢失；已结束的 run 也会在 24 小时后清理。
+
+- 数据目录 token 受当前 OS 用户目录权限保护。
 - 最多 500 个 run、每 run 1,000 条事件、全局 50,000 条或 64 MiB；结束的 run 保留 24 小时。
 - 事件 `message` 最多 4,096 个字符；未知字段按契约拒绝。
 - 有界队列满时优先丢弃中间进度/日志，保留 `run.started` 和终止事件。
 - 本仓库 MVP 以 Windows 10/11 的独立 viewer 为主显示；宿主插件（Claude Code Desktop、OpenCode、DeepSeek Harness）是后续适配，不影响 viewer 工作。
+
+## 文档
+
+- [MVP 技术方案](docs/MVP-TECHNICAL-DESIGN.md)
+- [线协议契约（v1）](contracts/README.md)
+- [TypeScript SDK](sdk/typescript/README.md)
+- [Python SDK](sdk/python/README.md)
+- [iProgress Skill](skills/iprogress/README.md)
