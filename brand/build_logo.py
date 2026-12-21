@@ -61,70 +61,62 @@ def capsule_contour(x, y, w, h, ccw=False):
             f"A {fmt(r)} {fmt(r)} 0 0 0 {fmt(x + w - r)} {fmt(y)} Z")
 
 
-def arc_band(cx, cy, r_mid, w, a0, a1, d):
-    """Filled annular arc with round caps; d=+1 clockwise, -1 counter-clockwise."""
-    r_out = r_mid + w / 2.0
-    r_in = r_mid - w / 2.0
-    cap = w / 2.0
-    sweep_deg = (d * (a1 - a0)) % 360
-    if sweep_deg == 0:
-        sweep_deg = 360
-    large = 1 if sweep_deg > 180 else 0
-    p0 = polar(cx, cy, r_out, a0)
-    p1 = polar(cx, cy, r_out, a1)
-    q0 = polar(cx, cy, r_in, a0)
-    q1 = polar(cx, cy, r_in, a1)
-    cap_sweep = 1 if d > 0 else 0
-    inner_sweep = 0 if d > 0 else 1
-    return (
-        f"M {fmt(p0[0])} {fmt(p0[1])} "
-        f"A {fmt(r_out)} {fmt(r_out)} 0 {large} {cap_sweep} {fmt(p1[0])} {fmt(p1[1])} "
-        f"A {fmt(cap)} {fmt(cap)} 0 0 {cap_sweep} {fmt(q1[0])} {fmt(q1[1])} "
-        f"A {fmt(r_in)} {fmt(r_in)} 0 {large} {inner_sweep} {fmt(q0[0])} {fmt(q0[1])} "
-        f"A {fmt(cap)} {fmt(cap)} 0 0 {cap_sweep} {fmt(p0[0])} {fmt(p0[1])} Z"
-    )
-
-
-def capsule(x, y, w, h):
-    r = min(w, h) / 2.0
-    return f'<rect x="{fmt(x)}" y="{fmt(y)}" width="{fmt(w)}" height="{fmt(h)}" rx="{fmt(r)}"/>'
-
-
 # ------------------------------------------------------------------ wordmark
 W = 22.0            # stroke weight
 BASE = 192.0        # baseline
 XT = 88.0           # x-height top (round letters overshoot to 86)
 RO = 54.0           # round outer radius
-RI = RO - W         # 32
-RM = (RO + RI) / 2  # 43 centreline radius
+RI = 32.0           # round inner radius
 CY = 140.0          # vertical centre of bowls
 DESC = 240.0        # descender bottom
 DOT_R = 13.5
 DOT_CY = 68.0
 WM_TOP = DOT_CY - DOT_R      # 54.5
 WM_BOTTOM = DESC             # 240
-WM_WIDTH = 0.0
 
 
 def letter_i(x):
     return [
-        capsule(x, XT, W, BASE - XT),
+        f'<rect x="{fmt(x)}" y="{fmt(XT)}" width="{fmt(W)}" height="{fmt(BASE - XT)}" rx="{fmt(W / 2)}"/>',
         f'<circle cx="{fmt(x + W / 2)}" cy="{fmt(DOT_CY)}" r="{fmt(DOT_R)}" fill="{ACCENT}"/>',
     ], W
 
 
 def letter_p(x):
-    return [
-        f'<path fill-rule="evenodd" d="{ring_path(x + RO, CY, RO, RI)}"/>',
-        capsule(x, XT, W, DESC - XT),
-    ], 2 * RO
+    # The stem and bowl are one continuous outline: the stem top flows into
+    # the bowl's outer circle at its crown, and the counter clears the stem.
+    cx = x + 58.0
+    stem_top = CY - RO + 11.0                      # 97 (corner centre y)
+    dy = math.sqrt(RO * RO - (cx - (x + W)) ** 2)  # stem edge -> outer circle
+    join_y = CY + dy                               # 180.25
+    outer = (
+        f"M {fmt(x)} {fmt(stem_top)} "
+        f"A 11 11 0 0 1 {fmt(x + 11)} {fmt(CY - RO)} "
+        f"H {fmt(cx)} "
+        f"A 54 54 0 1 1 {fmt(x + W)} {fmt(join_y)} "
+        f"L {fmt(x + W)} {fmt(DESC - 11)} "
+        f"A 11 11 0 0 1 {fmt(x)} {fmt(DESC - 11)} Z"
+    )
+    counter = (
+        f"M {fmt(cx + RI)} {fmt(CY)} A {fmt(RI)} {fmt(RI)} 0 1 1 {fmt(cx - RI)} {fmt(CY)} "
+        f"A {fmt(RI)} {fmt(RI)} 0 1 1 {fmt(cx + RI)} {fmt(CY)} Z"
+    )
+    return [f'<path fill-rule="evenodd" d="{outer} {counter}"/>'], 112.0
 
 
 def letter_r(x):
-    return [
-        capsule(x, XT, W, BASE - XT),
-        f'<path d="{arc_band(x + RO, CY, RM, W, 180, 270, +1)}"/>',
-    ], 65.0
+    # Flat-top shoulder with a round terminal; the inner curve is tangent to
+    # the stem so the joint stays one unbroken stroke.
+    d = (
+        f"M {fmt(x)} {fmt(XT + 11)} "
+        f"A 11 11 0 0 1 {fmt(x + 11)} {fmt(XT)} "
+        f"H {fmt(x + 54)} "
+        f"A 11 11 0 0 1 {fmt(x + 54)} {fmt(XT + W)} "
+        f"A 32 32 0 0 0 {fmt(x + W)} 142 "
+        f"L {fmt(x + W)} {fmt(BASE - 11)} "
+        f"A 11 11 0 0 1 {fmt(x)} {fmt(BASE - 11)} Z"
+    )
+    return [f'<path d="{d}"/>'], 65.0
 
 
 def letter_o(x):
@@ -132,31 +124,74 @@ def letter_o(x):
 
 
 def letter_g(x):
-    stem_cx = x + RO + RM
-    hook_r = 20.0
-    hook_cy = DESC - hook_r - W / 2
-    return [
-        f'<path fill-rule="evenodd" d="{ring_path(x + RO, CY, RO, RI)}"/>',
-        capsule(stem_cx - W / 2, CY, W, hook_cy - CY),
-        f'<path d="{arc_band(stem_cx - hook_r, hook_cy, hook_r, W, 0, 150, +1)}"/>',
-    ], 2 * RO
+    # Bowl, right stem and hook are a single silhouette. The counter is a
+    # slightly narrowed ellipse so it clears the stem instead of kissing it.
+    width = 108.0
+    ox, oy = polar(x + 77, 209, 31, 150)
+    ix, iy = polar(x + 77, 209, 9, 150)
+    join_y = CY + math.sqrt(RO * RO - 32.0 * 32.0)  # stem left edge -> outer circle
+    outer = (
+        f"M {fmt(x + RO)} {fmt(CY - RO)} "
+        f"A 54 54 0 0 1 {fmt(x + width)} {fmt(CY)} "
+        f"L {fmt(x + width)} 209 "
+        f"A 31 31 0 0 1 {fmt(ox)} {fmt(oy)} "
+        f"A 11 11 0 0 1 {fmt(ix)} {fmt(iy)} "
+        f"A 9 9 0 0 0 {fmt(x + 86)} 209 "
+        f"L {fmt(x + 86)} {fmt(join_y)} "
+        f"A 54 54 0 1 1 {fmt(x + RO)} {fmt(CY - RO)} Z"
+    )
+    counter = (
+        f"M {fmt(x + 84)} {fmt(CY)} A 30 32 0 1 1 {fmt(x + 24)} {fmt(CY)} "
+        f"A 30 32 0 1 1 {fmt(x + 84)} {fmt(CY)} Z"
+    )
+    return [f'<path fill-rule="evenodd" d="{outer} {counter}"/>'], width
 
 
 def letter_e(x):
+    # Bowl and crossbar share one outline: the bar ends flush with the outer
+    # circle and the lower-right terminal is a single clean round cap.
     cx = x + RO
-    return [
-        f'<path d="{arc_band(cx, CY, RM, W, 0, 45, -1)}"/>',
-        capsule(cx - RM, CY - W / 2, 2 * RM, W),
-    ], 2 * RO
+    xo = math.sqrt(RO * RO - (W / 2) ** 2)
+    xi = math.sqrt(RI * RI - (W / 2) ** 2)
+    tx_o, ty_o = polar(cx, CY, RO, 45)
+    tx_i, ty_i = polar(cx, CY, RI, 45)
+    outer = (
+        f"M {fmt(cx + xo)} {fmt(CY - W / 2)} "
+        f"A 54 54 0 1 0 {fmt(tx_o)} {fmt(ty_o)} "
+        f"A 11 11 0 0 0 {fmt(tx_i)} {fmt(ty_i)} "
+        f"A 32 32 0 0 1 {fmt(cx - xi)} {fmt(CY + W / 2)} "
+        f"L {fmt(cx + xo)} {fmt(CY + W / 2)} "
+        f"A 54 54 0 0 0 {fmt(cx + xo)} {fmt(CY - W / 2)} Z"
+    )
+    counter = (
+        f"M {fmt(cx - xi)} {fmt(CY - W / 2)} "
+        f"A 32 32 0 0 1 {fmt(cx + xi)} {fmt(CY - W / 2)} Z"
+    )
+    return [f'<path fill-rule="evenodd" d="{outer} {counter}"/>'], 2 * RO
 
 
 def letter_s(x):
+    # One closed outline (no overlapping bands): the two spine arcs share
+    # tangent junctions and the terminals are single round caps.
     R = (108.0 - W) / 4.0
+    ro = R + W / 2
+    ri = R - W / 2
+    cap = W / 2
     cx = x + R + W / 2
-    return [
-        f'<path d="{arc_band(cx, CY - R, R, W, 315, 90, -1)}"/>',
-        f'<path d="{arc_band(cx, CY + R, R, W, 270, 135, +1)}"/>',
-    ], 2 * R + W
+    o0 = polar(cx, CY - R, ro, 315)
+    b_in = polar(cx, CY + R, ri, 135)
+    b_out = polar(cx, CY + R, ro, 135)
+    a_in = polar(cx, CY - R, ri, 315)
+    d = (
+        f"M {fmt(o0[0])} {fmt(o0[1])} "
+        f"A {fmt(ro)} {fmt(ro)} 0 1 0 {fmt(cx)} {fmt(CY + cap)} "
+        f"A {fmt(ri)} {fmt(ri)} 0 1 1 {fmt(b_in[0])} {fmt(b_in[1])} "
+        f"A {fmt(cap)} {fmt(cap)} 0 0 0 {fmt(b_out[0])} {fmt(b_out[1])} "
+        f"A {fmt(ro)} {fmt(ro)} 0 1 0 {fmt(cx)} {fmt(CY - cap)} "
+        f"A {fmt(ri)} {fmt(ri)} 0 1 1 {fmt(a_in[0])} {fmt(a_in[1])} "
+        f"A {fmt(cap)} {fmt(cap)} 0 0 0 {fmt(o0[0])} {fmt(o0[1])} Z"
+    )
+    return [f'<path d="{d}"/>'], 2 * R + W
 
 
 def wordmark_elements():
