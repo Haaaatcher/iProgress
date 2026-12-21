@@ -62,4 +62,5 @@ $skill = (Resolve-Path .).Path
 ```
 
 The service and token use `%LOCALAPPDATA%\iProgress` by default. The viewer
-starts automatically with an active run and stays open until you close it.
+starts automatically with an active run, supports dark/light theme switching
+from the title bar, and stays open until you close it.
