@@ -67,11 +67,11 @@ New-Item -ItemType Directory -Force -Path $binDir, $tsTarget, $pyTarget | Out-Nu
 foreach ($binary in $binaries) {
     Copy-Item -Force (Join-Path $sourceBin $binary) (Join-Path $binDir $binary)
 }
-foreach ($item in @("package.json", "package-lock.json", "tsconfig.json", "src", "dist", "test", "examples", "README.md")) {
+foreach ($item in @("package.json", "package-lock.json", "tsconfig.json", "src", "dist", "test", "examples", "README.md", "LICENSE")) {
     $path = Join-Path $sourceTs $item
     if (Test-Path $path) { Copy-Item -Recurse -Force $path (Join-Path $tsTarget $item) }
 }
-foreach ($item in @("pyproject.toml", "iprogress", "examples", "tests", "README.md")) {
+foreach ($item in @("pyproject.toml", "iprogress", "examples", "tests", "README.md", "LICENSE")) {
     $path = Join-Path $sourcePy $item
     if (Test-Path $path) { Copy-Item -Recurse -Force $path (Join-Path $pyTarget $item) }
 }

@@ -4,6 +4,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-5FA04E?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?logo=windows)](https://github.com/Haaaatcher/iProgress)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 > 为 AI 生成的批量程序提供本机实时进度显示、Agent Skill 约束与只读校验。
 
@@ -295,3 +296,7 @@ Skill 的预期行为：
 - [TypeScript SDK](sdk/typescript/README.md)
 - [Python SDK](sdk/python/README.md)
 - [iProgress Skill](skills/iprogress/README.md)
+
+## 协议
+
+本项目采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) 授权。
