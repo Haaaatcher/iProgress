@@ -19,6 +19,9 @@ skills-lock.json
 # Logo exploration working renders
 brand/iterations/
 
+# Local git worktrees for parallel branches/agents
+.worktrees/
+
 # Editors
 .idea/
 .vscode/
