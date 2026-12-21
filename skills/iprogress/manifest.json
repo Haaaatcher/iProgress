@@ -9,8 +9,8 @@
                 "python":  "sdk/python"
             },
     "sha256":  {
-                   "iprogressd.exe":  "5f6879132aeafb7a74bdff171b6800eedc27d9956581731c6d1e3e4e7920133c",
-                   "iprogress.exe":  "6d5bbad0c0ba9e67c38f0fd577deb2f4e03ddc97843c82535d5613273d5a1477",
-                   "iprogress-viewer.exe":  "95040b9c70b229f722c8f684b645fd68b24bc16d8633e37fa925c0841d012e88"
+                   "iprogressd.exe":  "046d66d0dbc0563a2e6bf745d7d6b651bd2d5cf2dfac05ea8b178eae9cc7624b",
+                   "iprogress.exe":  "761a6c192980f12ddb56f196cac43165e62f12695c682f2cc34aa60579c3ede9",
+                   "iprogress-viewer.exe":  "97001ff14e9f883e540ccfa57f921f181ab7e2deaa8754c616c5c5f8f950de99"
                }
 }

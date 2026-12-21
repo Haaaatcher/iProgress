@@ -97,11 +97,13 @@ test("queue-full eviction while an event is in flight does not skip queued event
   // Let run.started finish so the next event is alone at the queue head.
   await new Promise((resolve) => setTimeout(resolve, 20));
   run.progress(1, 1000, "items", "hold");
+  // Keep a referenced handle (flush's timeout) on the event loop while the
+  // in-flight event is held; the delivery pump itself runs on an unref'ed timer.
+  const flushed = client.flush(5000);
   await holdSeen;
   for (let i = 0; i < 256; i += 1) run.log(`log-${i}`);
   run.log("log-trigger");
 
-  const flushed = client.flush(5000);
   releaseHold();
   assert.equal(await flushed, true);
   assert.equal(client.droppedCount, 1);
