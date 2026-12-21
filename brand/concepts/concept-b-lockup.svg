@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 256" width="1080" height="256" role="img" aria-labelledby="title">
+  <title id="title">iProgress lockup</title>
+  <g id="symbol" transform="translate(8 28) scale(0.78)">
+
+  
+  <g fill="#111111">
+    <path d="M 72 95 H 124 V 215.0 A 26.0 26.0 0 0 1 72 215.0 Z"/>
+    <circle cx="98" cy="45" r="30"/>
+    <path d="M 184.7 205.7 A 66 66 0 1 1 184.7 112.3 A 21.0 21.0 0 0 1 155.0 142.0 A 24 24 0 1 0 155.0 176.0 A 21.0 21.0 0 0 1 184.7 205.7 Z"/>
+  </g>
+
+  </g>
+  <text x="250" y="182" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="150" letter-spacing="-4" fill="#111111">iprogress</text>
+
+</svg>

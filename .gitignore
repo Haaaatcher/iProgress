@@ -16,6 +16,9 @@ venv/
 .agents/
 skills-lock.json
 
+# Logo exploration working renders
+brand/iterations/
+
 # Editors
 .idea/
 .vscode/

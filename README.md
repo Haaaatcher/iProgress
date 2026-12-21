@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/masters/iprogress-horizontal-dark.svg">
+    <img src="brand/masters/iprogress-horizontal.svg" alt="iProgress" width="480">
+  </picture>
+</p>
+
 # iProgress
 
 [![Rust](https://img.shields.io/badge/Rust-2024-black?logo=rust)](https://www.rust-lang.org/)
@@ -296,6 +303,7 @@ Skill 的预期行为：
 - [TypeScript SDK](sdk/typescript/README.md)
 - [Python SDK](sdk/python/README.md)
 - [iProgress Skill](skills/iprogress/README.md)
+- [品牌与 Logo 指南](brand/GUIDELINES.md)
 
 ## 协议
 

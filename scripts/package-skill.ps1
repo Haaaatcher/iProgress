@@ -84,6 +84,13 @@ $contractsTarget = Join-Path $OutputDir "contracts"
 if (Test-Path $contractsTarget) { Remove-Item -Recurse -Force $contractsTarget }
 Copy-Item -Recurse -Force (Join-Path $Root "contracts") $contractsTarget
 
+$brandTarget = Join-Path $OutputDir "brand\masters"
+if (Test-Path $brandTarget) { Remove-Item -Recurse -Force $brandTarget }
+New-Item -ItemType Directory -Force -Path $brandTarget | Out-Null
+foreach ($item in @("iprogress-horizontal.svg", "iprogress-horizontal-dark.svg")) {
+    Copy-Item -Force (Join-Path $Root "brand\masters\$item") (Join-Path $brandTarget $item)
+}
+
 $resolvedSourceSkill = (Resolve-Path $sourceSkill).Path
 if ($resolvedSourceSkill -ne $OutputDir) {
     foreach ($item in @("SKILL.md", "README.md")) {
@@ -125,6 +132,7 @@ Write-Host "  bin\win-x64\  ($($binaries -join ', '))"
 Write-Host "  sdk\typescript\"
 Write-Host "  sdk\python\"
 Write-Host "  contracts\v1\"
+Write-Host "  brand\masters\  (logo lockups for READMEs)"
 Write-Host ""
 Write-Host "Copy this directory to an agent skills root, for example:"
 Write-Host "  %USERPROFILE%\.config\opencode\skills\iprogress"

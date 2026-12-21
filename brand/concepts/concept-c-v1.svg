@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">iProgress concept C</title>
+  <g fill="#111111">
+    <path d="M 108 58 A 30 30 0 0 1 138 28 H 198 A 30 30 0 0 1 228 58 V 118 A 30 30 0 0 1 198 148 H 200 V 98 A 42 42 0 0 0 158 56 H 108 Z"/>
+    <path d="M 68 98 A 30 30 0 0 1 98 68 H 158 A 30 30 0 0 1 188 98 V 158 A 30 30 0 0 1 158 188 H 160 V 138 A 42 42 0 0 0 118 96 H 68 Z"/>
+    <path fill-rule="evenodd" d="M 58 108 H 118 A 30 30 0 0 1 148 138 V 198 A 30 30 0 0 1 118 228 H 58 A 30 30 0 0 1 28 198 V 138 A 30 30 0 0 1 58 108 Z M 62 154 H 114 A 14 14 0 0 1 114 182 H 62 A 14 14 0 0 1 62 154 Z"/>
+    <rect x="48" y="154" width="52" height="28" rx="14"/>
+  </g>
+
+</svg>

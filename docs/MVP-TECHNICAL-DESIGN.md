@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../brand/masters/iprogress-horizontal-dark.svg">
+    <img src="../brand/masters/iprogress-horizontal.svg" alt="iProgress" width="360">
+  </picture>
+</p>
+
 # iProgress MVP 技术方案（V1）
 
 > **用途：**供团队评审 MVP 范围和架构。实现细节以代码和协议 schema 为准。

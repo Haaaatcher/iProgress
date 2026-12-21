@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">iProgress concept A</title>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="#12161F"/>
+  <circle cx="128" cy="70" r="23" fill="#38BDF8"/>
+  <rect x="103" y="106" width="50" height="100" rx="25.0" fill="#2B3444"/>
+    <rect x="103" y="144" width="50" height="62" rx="25.0" fill="#F1F5FA"/>
+
+</svg>

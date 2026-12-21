@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/masters/iprogress-horizontal-dark.svg">
+    <img src="brand/masters/iprogress-horizontal.svg" alt="iProgress" width="320">
+  </picture>
+</p>
+
 # iProgress Skill
 
 This directory is the complete, self-contained iProgress Skill for Windows x64.
@@ -14,6 +21,9 @@ iprogress/
   sdk/typescript/
   sdk/python/
   contracts/v1/
+  brand/masters/
+    iprogress-horizontal.svg
+    iprogress-horizontal-dark.svg
 ```
 
 The Skill instructs coding agents to wrap batch programs with the bundled SDK,

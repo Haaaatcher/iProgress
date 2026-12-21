@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1092 256" width="1092" height="256" role="img" aria-labelledby="title">
+  <title id="title">iProgress logo, horizontal</title>
+    <g id="symbol" transform="translate(6.56 20.48) scale(0.84)">
+  <title id="title">iProgress symbol</title>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="#12161F"/>
+  <circle cx="128" cy="70" r="23" fill="#38BDF8"/>
+  <rect x="103" y="106" width="50" height="100" rx="25" fill="#3B4A66"/>
+  <path fill="#F1F5FA" d="M 103 150 A 4 4 0 0 1 107 146 H 149 A 4 4 0 0 1 153 150 V 181 A 25 25 0 0 1 103 181 Z"/>
+    </g>
+    <g id="wordmark" fill="#12161F" transform="translate(256.16 -5) scale(0.95)">
+      <rect x="0" y="88" width="22" height="104" rx="11"/>
+      <circle cx="11" cy="68" r="13.5" fill="#38BDF8"/>
+      <path fill-rule="evenodd" d="M 48 140 A 54 54 0 1 1 156 140 A 54 54 0 1 1 48 140 Z M 70 140 A 32 32 0 1 0 134 140 A 32 32 0 1 0 70 140 Z"/>
+      <rect x="48" y="88" width="22" height="152" rx="11"/>
+      <rect x="174" y="88" width="22" height="104" rx="11"/>
+      <path d="M 174 140 A 54 54 0 0 1 228 86 A 11 11 0 0 1 228 108 A 32 32 0 0 0 196 140 A 11 11 0 0 1 174 140 Z"/>
+      <path fill-rule="evenodd" d="M 253 140 A 54 54 0 1 1 361 140 A 54 54 0 1 1 253 140 Z M 275 140 A 32 32 0 1 0 339 140 A 32 32 0 1 0 275 140 Z"/>
+      <path fill-rule="evenodd" d="M 381 140 A 54 54 0 1 1 489 140 A 54 54 0 1 1 381 140 Z M 403 140 A 32 32 0 1 0 467 140 A 32 32 0 1 0 403 140 Z"/>
+      <rect x="467" y="140" width="22" height="69" rx="11"/>
+      <path d="M 489 209 A 31 31 0 0 1 431.15 224.5 A 11 11 0 0 1 450.21 213.5 A 9 9 0 0 0 467 209 A 11 11 0 0 1 489 209 Z"/>
+      <rect x="507" y="88" width="22" height="104" rx="11"/>
+      <path d="M 507 140 A 54 54 0 0 1 561 86 A 11 11 0 0 1 561 108 A 32 32 0 0 0 529 140 A 11 11 0 0 1 507 140 Z"/>
+      <path d="M 694 140 A 54 54 0 1 0 678.18 178.18 A 11 11 0 0 0 662.63 162.63 A 32 32 0 1 1 672 140 A 11 11 0 0 0 694 140 Z"/>
+      <rect x="597" y="129" width="86" height="22" rx="11"/>
+      <path d="M 767.48 95.52 A 32.5 32.5 0 1 0 744.5 151 A 11 11 0 0 0 744.5 129 A 10.5 10.5 0 1 1 751.92 111.08 A 11 11 0 0 0 767.48 95.52 Z"/>
+      <path d="M 744.5 129 A 32.5 32.5 0 1 1 721.52 184.48 A 11 11 0 0 1 737.08 168.92 A 10.5 10.5 0 1 0 744.5 151 A 11 11 0 0 1 744.5 129 Z"/>
+      <path d="M 850.48 95.52 A 32.5 32.5 0 1 0 827.5 151 A 11 11 0 0 0 827.5 129 A 10.5 10.5 0 1 1 834.92 111.08 A 11 11 0 0 0 850.48 95.52 Z"/>
+      <path d="M 827.5 129 A 32.5 32.5 0 1 1 804.52 184.48 A 11 11 0 0 1 820.08 168.92 A 10.5 10.5 0 1 0 827.5 151 A 11 11 0 0 1 827.5 129 Z"/>
+    </g>
+</svg>

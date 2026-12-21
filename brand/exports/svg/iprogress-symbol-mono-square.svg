@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>iProgress symbol</title><g transform="translate(75.64 5.51) scale(0.935)">
+  <title id="title">iProgress symbol, one colour</title>
+  <g fill="#000000" transform="translate(-72 2)">
+<circle cx="128" cy="48" r="34"/>
+<path d="M 88 140 A 40 40 0 0 1 168 140 V 204 A 40 40 0 0 1 88 204 Z M 106 140 V 204 A 22 22 0 0 0 150 204 V 140 A 22 22 0 0 0 106 140 Z M 106 165 A 4 4 0 0 1 110 161 H 146 A 4 4 0 0 1 150 165 V 212 A 22 22 0 0 1 106 212 Z"/>
+  </g>
+</g></svg>

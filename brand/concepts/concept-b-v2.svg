@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">iProgress concept B</title>
+  <g fill="#111111">
+    <rect x="56" y="100" width="60" height="140" rx="30"/>
+    <circle cx="86" cy="48" r="30"/>
+    <path d="M 178.9 218.9 A 72 72 0 1 1 178.9 117.1 A 22.0 22.0 0 0 1 147.8 148.2 A 28 28 0 1 0 147.8 187.8 A 22.0 22.0 0 0 0 178.9 218.9 Z"/>
+  </g>
+
+</svg>

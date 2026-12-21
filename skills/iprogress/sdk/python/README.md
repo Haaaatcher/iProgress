@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../brand/masters/iprogress-horizontal-dark.svg">
+    <img src="../../brand/masters/iprogress-horizontal.svg" alt="iProgress" width="320">
+  </picture>
+</p>
+
 # iprogress-sdk
 
 Python SDK for [iProgress](../../README.md), Python 3.11+, standard library only.

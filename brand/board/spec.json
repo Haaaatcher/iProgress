@@ -1,0 +1,40 @@
+{
+  "brand": "iProgress",
+  "tagline": "Live progress for local batch jobs",
+  "brief": "iProgress is a local progress-reporting toolkit for AI-generated batch programs: zero-dependency SDKs report events, a loopback daemon keeps run state in memory, and a standalone always-on-top viewer shows up to three live task cards. The mark should feel precise, calm, local and dependable — a developer tool, not a cloud dashboard.",
+  "adjectives": ["precise", "calm", "local", "dependable"],
+  "criteria": "Success: reads as a lowercase i at 16 px, clearly says progress, feels native on the dark viewer card, survives one colour, and avoids spinners, rockets and generic progress bars.",
+  "industry": "software",
+  "nav": ["Docs", "SDKs", "Viewer"],
+  "brand_color": "#38BDF8",
+  "tile_color": "#12161F",
+  "greyscale": false,
+  "final": true,
+  "deck_title": "logo & identity",
+  "concepts": [
+    {
+      "name": "Rising i",
+      "symbol": "../masters/iprogress-symbol.svg",
+      "lockup": "../masters/iprogress-horizontal.svg",
+      "stacked": "../masters/iprogress-stacked.svg",
+      "avatar": "../masters/iprogress-symbol-small.svg",
+      "symbol_on_tile": "../masters/iprogress-symbol-small.svg",
+      "symbol_on_dark": "../masters/iprogress-symbol-small.svg",
+      "lockup_on_dark": "../masters/iprogress-horizontal-dark.svg",
+      "idea": "The dot of the lowercase i is the progress thumb; its stem is a gauge that fills from the bottom.",
+      "rationale": [
+        "Reads as a lowercase i at 16 px and as a fill gauge at any size",
+        "The rounded dark card is the viewer itself; sky dot and mist fill come straight from its UI",
+        "One flat fill level, two primitives — works as app icon, favicon and one-colour mark",
+        "Custom rounded wordmark echoes the mark's geometry; its i-dot repeats the sky accent"
+      ]
+    }
+  ],
+  "recommendation": "The Rising i works as a system: the contained tile is the app icon and primary symbol, the bare i carries one-colour and reversed use, and the custom wordmark locks up horizontally or stacked. All final files, web icons and guidelines are in brand/.",
+  "next_steps": [
+    "Colour: Ink #12161F, Sky #38BDF8, Slate #3B4A66, Mist #F1F5FA — verify Pantone proofs before print",
+    "Use brand/exports/web/ for favicon.ico, app icons and site.webmanifest",
+    "Run a trademark search before public launch",
+    "Open items: vector Unite pass in a vector editor for cutting/embroidery if needed"
+  ]
+}

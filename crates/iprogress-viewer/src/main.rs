@@ -17,6 +17,11 @@ use tracing::{debug, warn};
 const WINDOW_WIDTH: f32 = 420.0;
 const MAX_VISIBLE_RUNS: usize = 3;
 
+/// 128×128 RGBA (straight alpha) rendering of the small-size app mark,
+/// generated from `brand/masters/iprogress-symbol-small.svg`.
+const VIEWER_ICON_RGBA: &[u8] = include_bytes!("../assets/icon-128.rgba");
+const VIEWER_ICON_SIZE: u32 = 128;
+
 fn main() -> eframe::Result {
     #[cfg(windows)]
     let _single_instance = match acquire_single_instance(&single_instance_name()) {
@@ -48,7 +53,12 @@ fn main() -> eframe::Result {
             .with_has_shadow(false)
             .with_taskbar(false)
             .with_resizable(false)
-            .with_always_on_top(),
+            .with_always_on_top()
+            .with_icon(egui::IconData {
+                rgba: VIEWER_ICON_RGBA.to_vec(),
+                width: VIEWER_ICON_SIZE,
+                height: VIEWER_ICON_SIZE,
+            }),
         ..Default::default()
     };
 
@@ -268,15 +278,9 @@ impl ViewerApp {
         };
         let available = ui.available_rect_before_wrap();
         let header = ui.horizontal(|ui| {
-            let (dot_rect, _) =
-                ui.allocate_exact_size(egui::vec2(14.0, 14.0), egui::Sense::hover());
-            let center = dot_rect.center();
-            ui.painter().circle_filled(center, 4.5, status_color);
-            ui.painter().circle_stroke(
-                center,
-                7.0,
-                egui::Stroke::new(1.0, status_color.gamma_multiply(0.28)),
-            );
+            let (mark_rect, _) =
+                ui.allocate_exact_size(egui::vec2(10.0, 20.0), egui::Sense::hover());
+            draw_brand_mark(ui.painter(), mark_rect.center());
 
             ui.label(
                 egui::RichText::new("iProgress")
@@ -553,6 +557,44 @@ fn acquire_single_instance(name: &str) -> Option<*mut core::ffi::c_void> {
 
 fn accent() -> egui::Color32 {
     egui::Color32::from_rgb(56, 189, 248)
+}
+
+/// Draws the iProgress gauge `i` (dot, track and fill) centred on `center`.
+/// Geometry follows `brand/masters/iprogress-symbol.svg` (bare i, 256 grid),
+/// scaled to about 21 px tall so it sits level with the title-bar text.
+fn draw_brand_mark(painter: &egui::Painter, center: egui::Pos2) {
+    let scale = 21.0 / 159.0;
+    let origin_x = center.x - 128.0 * scale;
+    let origin_y = center.y - 126.5 * scale;
+    let x = |v: f32| origin_x + v * scale;
+    let y = |v: f32| origin_y + v * scale;
+
+    let track = egui::Rect::from_min_max(
+        egui::pos2(x(103.0), y(106.0)),
+        egui::pos2(x(153.0), y(206.0)),
+    );
+    painter.rect_filled(
+        track,
+        egui::CornerRadius::same(3),
+        egui::Color32::from_rgb(59, 74, 102),
+    );
+
+    let fill = egui::Rect::from_min_max(
+        egui::pos2(x(103.0), y(146.0)),
+        egui::pos2(x(153.0), y(206.0)),
+    );
+    painter.rect_filled(
+        fill,
+        egui::CornerRadius {
+            nw: 0,
+            ne: 0,
+            sw: 3,
+            se: 3,
+        },
+        egui::Color32::from_rgb(241, 245, 250),
+    );
+
+    painter.circle_filled(egui::pos2(x(128.0), y(70.0)), 23.0 * scale, accent());
 }
 
 fn card_bg() -> egui::Color32 {

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">iProgress symbol</title>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="#12161F"/>
+  <circle cx="128" cy="70" r="23" fill="#38BDF8"/>
+  <rect x="103" y="106" width="50" height="100" rx="25" fill="#3B4A66"/>
+  <path fill="#F1F5FA" d="M 103 150 A 4 4 0 0 1 107 146 H 149 A 4 4 0 0 1 153 150 V 181 A 25 25 0 0 1 103 181 Z"/>
+</svg>
