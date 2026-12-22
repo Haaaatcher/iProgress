@@ -34,7 +34,7 @@ AI 生成的程序通过 SDK 上报进度，`iprogressd` 在内存中维护运�
 flowchart LR
   App["生成程序"] --> SDK["TS / Python SDK"]
   SDK -->|"HTTP：上报事件"| Service["iprogressd<br/>状态与 HTTP API"]
-  Agent["Agent<br/>OpenCode / Claude Code"] --> Skill["iProgress Skill<br/>编码期接入约束"]
+  Agent["Agent<br/>OpenCode"] --> Skill["iProgress Skill<br/>编码期接入约束"]
   Skill -->|"shell"| CLI["iprogress"]
   CLI -->|"HTTP：查询 / 启动服务"| Service
   Service -->|"SSE：实时状态"| Viewer["iprogress-viewer<br/>独立 UI 主显示"]
@@ -207,9 +207,6 @@ npx skills add Haaaatcher/iProgress --skill iprogress -a opencode -y
 
 # 全局安装
 npx skills add Haaaatcher/iProgress --skill iprogress -a opencode -g -y
-
-# Claude Code
-npx skills add Haaaatcher/iProgress --skill iprogress -a claude-code -y
 ```
 
 开发时也可以从本地仓库目录安装，或手动复制整个目录到 agent 的 skills 根目录：
@@ -297,7 +294,7 @@ Skill 的预期行为：
 - 最多 500 个 run、每 run 1,000 条事件、全局 50,000 条或 64 MiB；结束的 run 保留 24 小时。
 - 事件 `message` 最多 4,096 个字符；未知字段按契约拒绝。
 - 有界队列满时优先丢弃中间进度/日志，保留 `run.started` 和终止事件。
-- 本仓库 MVP 以 Windows 10/11 的独立 viewer 为主显示；宿主插件（Claude Code Desktop、OpenCode、DeepSeek Harness）是后续适配，不影响 viewer 工作。
+- 本仓库 MVP 以 Windows 10/11 的独立 viewer 为主显示；宿主插件（OpenCode、DeepSeek Harness）是后续适配，不影响 viewer 工作。
 
 ## 文档
 

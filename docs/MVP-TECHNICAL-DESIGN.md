@@ -23,7 +23,7 @@ AI 生成的程序通过 SDK 上报运行进度；MVP 在独立 UI 窗口显示�
 | viewer 平台 | Windows 10/11 |
 | 状态存储 | 内存；服务重启后清空 |
 | 通信 | 本机 HTTP；不依赖云端或数据库 |
-| 宿主插件 | Claude Code Desktop、OpenCode、DeepSeek Harness 等后续适配，不是 MVP 依赖 |
+| 宿主插件 | OpenCode、DeepSeek Harness 等后续适配，不是 MVP 依赖 |
 
 ## 架构
 
@@ -31,7 +31,7 @@ AI 生成的程序通过 SDK 上报运行进度；MVP 在独立 UI 窗口显示�
 flowchart LR
   App["生成程序"] --> SDK["TS / Python SDK"]
   SDK -->|"HTTP：上报事件"| Service["iprogressd<br/>状态与 HTTP API"]
-  Agent["Agent<br/>OpenCode / Claude Code"] --> Skill["iProgress Skill<br/>编码期接入约束"]
+  Agent["Agent<br/>OpenCode"] --> Skill["iProgress Skill<br/>编码期接入约束"]
   Skill -->|"shell"| CLI["iprogress"]
   CLI -->|"HTTP：查询 / 启动服务"| Service
   Service -->|"SSE：实时状态"| Viewer["iprogress-viewer<br/>独立 UI 主显示"]
@@ -109,9 +109,3 @@ Skill 的主要职责是**编码约束**，不是事后查询：批量/长任务
 .\scripts\acceptance.ps1
 .\scripts\acceptance.ps1 -IncludeViewer
 ```
-
-## 后续插件参考
-
-- [Claude Code Plugins](https://code.claude.com/docs/en/plugins/overview)
-- [Claude Code Mods UI](https://code.claude.com/docs/en/plugins/mods/interface)
-- [Claude Code Mods API](https://code.claude.com/docs/en/plugins/mods/api)
