@@ -199,28 +199,31 @@ skills/iprogress/
 .\scripts\package-skill.ps1
 ```
 
-使用方式是把整个目录复制到 agent 的 skills 根目录：
+从 GitHub 直接安装（需要 Node.js 22.20+，无需克隆仓库或本地构建）：
 
 ```powershell
+# OpenCode，项目级安装
+npx skills add Haaaatcher/iProgress --skill iprogress -a opencode -y
+
+# 全局安装
+npx skills add Haaaatcher/iProgress --skill iprogress -a opencode -g -y
+
+# Claude Code
+npx skills add Haaaatcher/iProgress --skill iprogress -a claude-code -y
+```
+
+开发时也可以从本地仓库目录安装，或手动复制整个目录到 agent 的 skills 根目录：
+
+```powershell
+npx skills add .\skills\iprogress --skill iprogress -a opencode -y
+
+# 手动复制（OpenCode）
 $dest = "$env:USERPROFILE\.config\opencode\skills\iprogress"
 Remove-Item -Recurse -Force $dest -ErrorAction SilentlyContinue
 Copy-Item -Recurse ".\skills\iprogress" $dest
 ```
 
-也可以用 `npx skills`（需要 Node.js 22.20+）：
-
-```powershell
-# 本地目录安装（已验证）
-npx skills add .\skills\iprogress --skill iprogress -a opencode -y
-
-# 发布到 GitHub 后
-npx skills add <owner>/<repo> --skill iprogress -a opencode -y
-
-# 全局安装
-npx skills add <owner>/<repo> --skill iprogress -a opencode -g -y
-```
-
-`npx skills` 会写入 `.agents/skills/iprogress`（或全局目录），并把 `bin/win-x64`、SDK 和契约一起复制；消费项目会生成 `skills-lock.json`。Claude Code 可把 `-a opencode` 换成 `-a claude-code`。不需要管理员权限，也不需要把 exe 加入 PATH。
+`npx skills` 会写入 `.agents/skills/iprogress`（或全局目录），并把 `bin/win-x64`、SDK 和契约一起复制；消费项目会生成 `skills-lock.json`。不需要管理员权限，也不需要把 exe 加入 PATH。
 
 生成程序安装 bundled SDK：
 
