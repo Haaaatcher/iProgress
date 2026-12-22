@@ -127,6 +127,19 @@ try {
         Pop-Location
     }
 
+    Write-Step "OpenCode plugin build and tests"
+    Push-Location (Join-Path $Root "plugins\opencode")
+    try {
+        if (-not (Test-Path "node_modules")) {
+            npm install --no-audit --no-fund
+            Assert-True ($LASTEXITCODE -eq 0) "OpenCode plugin npm install failed"
+        }
+        npm test
+        Assert-True ($LASTEXITCODE -eq 0) "OpenCode plugin tests failed"
+    } finally {
+        Pop-Location
+    }
+
     Write-Step "Python SDK tests"
     Push-Location (Join-Path $Root "sdk\python")
     try {
@@ -178,7 +191,9 @@ try {
 
         node (Join-Path $Root "scripts\sse-smoke.mjs")
         Assert-True ($LASTEXITCODE -eq 0) "SSE smoke test failed"
-        Write-Host "HTTP, SDK, auth and SSE checks passed ($httpPort)"
+        node (Join-Path $Root "scripts\plugin-smoke.mjs")
+        Assert-True ($LASTEXITCODE -eq 0) "OpenCode plugin smoke test failed"
+        Write-Host "HTTP, SDK, auth, SSE and OpenCode plugin checks passed ($httpPort)"
     } finally {
         Stop-Process -Id $daemon.Id -Force -ErrorAction SilentlyContinue
         Start-Sleep -Milliseconds 300

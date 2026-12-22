@@ -4,6 +4,7 @@
 # TypeScript
 node_modules/
 sdk/typescript/dist/
+plugins/opencode/dist/
 
 # Python
 __pycache__/

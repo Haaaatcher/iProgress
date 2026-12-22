@@ -23,7 +23,7 @@ AI 生成的程序通过 SDK 上报运行进度；MVP 在独立 UI 窗口显示�
 | viewer 平台 | Windows 10/11 |
 | 状态存储 | 内存；服务重启后清空 |
 | 通信 | 本机 HTTP；不依赖云端或数据库 |
-| 宿主插件 | OpenCode、DeepSeek Harness 等后续适配，不是 MVP 依赖 |
+| 宿主插件 | OpenCode 插件位于 `plugins/opencode/`，为可选 TUI 宿主集成；DeepSeek Harness 等后续适配，不是 MVP 依赖 |
 
 ## 架构
 
@@ -35,7 +35,8 @@ flowchart LR
   Skill -->|"shell"| CLI["iprogress"]
   CLI -->|"HTTP：查询 / 启动服务"| Service
   Service -->|"SSE：实时状态"| Viewer["iprogress-viewer<br/>独立 UI 主显示"]
-  Host["未来宿主插件"] -.->|"snapshot + UI lease"| Service
+  Host["OpenCode 插件（可选）"] -->|"SSE + UI lease"| Service
+  Service -->|"snapshot / run / removed"| Host
 ```
 
 `iprogress` 启动时确保 `iprogressd` 已运行；它退出不会关闭服务。Skill 在编码阶段识别批量任务，要求生成的程序使用 SDK 包装并逐项上报，执行前通过 `iprogress ensure` 启动服务；Skill 不持有 token，也不直接调用 HTTP。`iprogressd` 在有活动任务且没有有效宿主 UI lease 时启动 viewer。
@@ -45,11 +46,11 @@ flowchart LR
 | 状态 | 显示行为 |
 |---|---|
 | MVP（没有宿主插件） | 独立 viewer 显示进度 |
-| 未来插件实际绘制进度并续租 lease | 关闭独立 viewer，由宿主 UI 显示 |
+| 宿主插件（如 OpenCode 插件）实际绘制进度并续租 lease | 关闭独立 viewer，由宿主 UI 显示 |
 | lease 过期且仍有活动任务 | 重新启动独立 viewer |
 | 所有任务结束 | viewer 继续显示，直到用户关闭（或被宿主 lease 接管） |
 
-Viewer 是置顶、可拖动的紧凑窗口，展示最多 3 个活动任务及进度条，支持标题栏深/浅主题切换并持久化选择。Viewer 没有生存计时器：任务结束后保持在 `Finished` / `No active tasks` 状态，直到用户关闭；服务暂时不可达时保持重连，不自动退出。未来插件须携带 `host` 与 `client_id`，仅在实际绘制进度时每秒续租；lease 3 秒过期。仅检测到宿主已安装或运行不算接管，避免插件未加载时丢失进度显示。
+Viewer 是置顶、可拖动的紧凑窗口，展示最多 3 个活动任务及进度条，支持标题栏深/浅主题切换并持久化选择。Viewer 没有生存计时器：任务结束后保持在 `Finished` / `No active tasks` 状态，直到用户关闭；服务暂时不可达时保持重连，不自动退出。宿主插件须携带 `host` 与 `client_id`，仅在实际绘制进度时每秒续租；lease 3 秒过期。仅检测到宿主已安装或运行不算接管，避免插件未加载时丢失进度显示。OpenCode 插件在 TUI 槽位未渲染或没有活动任务时停止续租。
 
 ## 关键接口
 
@@ -61,8 +62,8 @@ Viewer 是置顶、可拖动的紧凑窗口，展示最多 3 个活动任务及�
 | `GET /v1/stream` | viewer 订阅状态更新 |
 | `GET /v1/runs`、`GET /v1/runs/{id}` | 查询运行状态 |
 | `GET /v1/runs/{id}/events` | 查询事件历史 |
-| `GET /v1/ui-snapshot` | 后续宿主插件读取 UI 快照 |
-| `POST /v1/ui-clients/lease` | 后续宿主插件声明正在显示进度 |
+| `GET /v1/ui-snapshot` | 宿主插件读取 UI 快照 |
+| `POST /v1/ui-clients/lease` | 宿主插件声明正在显示进度 |
 
 ## CLI 与 Skill
 
@@ -103,7 +104,7 @@ Skill 的主要职责是**编码约束**，不是事后查询：批量/长任务
 
 ## 实现状态
 
-本仓库已按上述方案落地 Rust 工作区、TypeScript/Python SDK、独立 viewer、`iprogress`、完整 Skill 产物及契约 fixture。开发、打包和验收命令见根目录 `README.md`；一键验收入口为：
+本仓库已按上述方案落地 Rust 工作区、TypeScript/Python SDK、独立 viewer、`iprogress`、完整 Skill 产物、可选 OpenCode TUI 宿主插件（`plugins/opencode/`）及契约 fixture。开发、打包和验收命令见根目录 `README.md`；一键验收入口为：
 
 ```powershell
 .\scripts\acceptance.ps1

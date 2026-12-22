@@ -15,7 +15,7 @@
 
 > 为 AI 生成的批量程序提供本机实时进度显示、Agent Skill 约束与只读校验。
 
-AI 生成的程序通过 SDK 上报进度，`iprogressd` 在内存中维护运行状态，独立顶层窗口 `iprogress-viewer` 实时显示。Agent Skill 在编码阶段确保批量程序使用 SDK 包装、上报进度并启动本地服务；`iprogress` 负责启动服务和只读校验。MVP 不引入 MCP 层。
+AI 生成的程序通过 SDK 上报进度，`iprogressd` 在内存中维护运行状态，独立顶层窗口 `iprogress-viewer` 实时显示。Agent Skill 在编码阶段确保批量程序使用 SDK 包装、上报进度并启动本地服务；`iprogress` 负责启动服务和只读校验。可选的 OpenCode 插件可在终端界面中显示进度并接管 UI lease；MVP 不引入 MCP 层。
 
 > [!NOTE]
 > 这是 MVP 的可运行实现，范围对齐 [`docs/MVP-TECHNICAL-DESIGN.md`](docs/MVP-TECHNICAL-DESIGN.md)。
@@ -25,6 +25,7 @@ AI 生成的程序通过 SDK 上报进度，`iprogressd` 在内存中维护运�
 - **本机运行**：服务只监听 `127.0.0.1:43127`，不依赖云端或数据库。
 - **零依赖 SDK**：TypeScript SDK（Node.js 22+）零运行时依赖；Python SDK（Python 3.11+）仅使用标准库。
 - **独立进度窗口**：Windows 10/11 置顶悬浮卡片，支持深/浅主题切换并记住选择；最多同时显示 3 个活动任务，无 `total` 时显示不确定进度。
+- **OpenCode 插件**：TUI 侧边栏与底部紧凑进度条实时显示活动任务；仅在实际绘制进度时续租 UI lease，自动接管/让出独立 viewer。
 - **Agent 友好**：Skill 负责编码期接入约束，`iprogress` CLI 负责启动服务与只读校验；不提供 MCP server。
 - **可靠上报**：256 项有界队列、失败重试、按 `event_id` 幂等，服务不可用时不向业务程序抛错。
 
@@ -38,7 +39,8 @@ flowchart LR
   Skill -->|"shell"| CLI["iprogress"]
   CLI -->|"HTTP：查询 / 启动服务"| Service
   Service -->|"SSE：实时状态"| Viewer["iprogress-viewer<br/>独立 UI 主显示"]
-  Host["未来宿主插件"] -.->|"snapshot + UI lease"| Service
+  Host["OpenCode 插件（可选）"] -->|"SSE + UI lease"| Service
+  Service -->|"snapshot / run / removed"| Host
 ```
 
 ## 组件
@@ -50,6 +52,7 @@ flowchart LR
 | `crates/iprogress-viewer` | `eframe/egui` 独立置顶窗口，订阅 SSE |
 | `crates/iprogress-cli` | 只读 CLI，按需启动服务并校验 run |
 | `skills/iprogress` | 完整 Skill 产物：`SKILL.md` + Windows exe + TS/Python SDK |
+| `plugins/opencode` | 可选 OpenCode TUI 宿主插件：显示活动任务、续租 UI lease |
 | `sdk/typescript` | Node.js 22+ SDK，零运行时依赖 |
 | `sdk/python` | Python 3.11+ SDK，仅标准库 |
 | `contracts/v1` | JSON Schema 与跨语言契约 fixture |
@@ -248,16 +251,48 @@ Skill 的预期行为：
 
 自定义 `IPROGRESS_DATA_DIR` / `IPROGRESS_PORT` 时，CLI 从当前 shell 继承，不需要在 Skill 里写死。无桌面环境可设置 `IPROGRESS_DISABLE_VIEWER=1`，只影响 viewer，不影响 CLI/SDK。服务日志在 `%LOCALAPPDATA%\iProgress\daemon.log`。
 
+## OpenCode 插件
+
+`plugins/opencode` 是可选的 OpenCode TUI 宿主插件：在侧边栏和底部显示活动任务，通过 `/v1/stream` 实时更新，并仅在槽位实际渲染活动进度时续租 UI lease。未安装、未启用或未实际绘制时，独立 viewer 继续工作。
+
+```powershell
+cd plugins\opencode
+npm install
+npm run build
+npm test
+```
+
+构建后把插件目录加入 OpenCode 配置：
+
+```jsonc
+// OpenCode V2: opencode.json(c)
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["./plugins/opencode"]
+}
+```
+
+```jsonc
+// OpenCode V1: tui.json
+{
+  "$schema": "https://opencode.ai/tui.json",
+  "plugin": ["./plugins/opencode"]
+}
+```
+
+配置项、V1/V2 差异与行为细节见 [`plugins/opencode/README.md`](plugins/opencode/README.md)。
+
 ## 显示与 UI 接管
 
 - viewer 是置顶、可拖动的圆角悬浮卡片：卡片轮廓与外描边均由 egui 以同一圆角半径抗锯齿绘制，并关闭 Windows DWM 自带圆角、默认边框与未装饰窗口阴影，避免出现内外两套圆弧或矩形外框；卡片内部完全不透明，无蒙版/阴影层，无任务栏图标，最多显示 3 个活动任务；无 `total` 时显示不确定进度。整个标题栏左侧区域都可拖动窗口。标题栏右侧的太阳/月亮按钮可切换深色/浅色主题，选择保存在数据目录的 `viewer-theme` 文件中，下次启动继续生效。
 - viewer 没有生存计时器：任务结束后继续停留在 `Finished` 或 `No active tasks` 状态，直到用户点击关闭；服务不可达时也只显示重连状态，不自动退出。
 - 存在有效 host lease 时 `iprogressd` 会关闭独立 viewer；lease 过期且仍有活动任务时重新拉起。用户手动关闭 viewer 后，同一批任务内不会被强行重新拉起。
+- OpenCode 插件以 `host: "opencode"` 和每个 TUI 实例的 `client_id` 每秒续租 3 秒 lease，但只在 TUI 槽位实际绘制活动任务时续租；没有活动任务、插件卸载或槽位未渲染时停止续租，lease 自然过期。
 - viewer 按服务端点使用命名互斥量防止同一服务出现重复窗口；服务重启后旧 viewer 会重连。
 
 ## 验收
 
-一键执行构建、Rust/TS/Python 测试、HTTP 端到端、SSE、完整 Skill 产物和 bundled SDK 检查：
+一键执行构建、Rust/TS/Python 测试、OpenCode 插件测试、HTTP 端到端、SSE、完整 Skill 产物和 bundled SDK 检查：
 
 ```powershell
 .\scripts\acceptance.ps1
@@ -294,7 +329,7 @@ Skill 的预期行为：
 - 最多 500 个 run、每 run 1,000 条事件、全局 50,000 条或 64 MiB；结束的 run 保留 24 小时。
 - 事件 `message` 最多 4,096 个字符；未知字段按契约拒绝。
 - 有界队列满时优先丢弃中间进度/日志，保留 `run.started` 和终止事件。
-- 本仓库 MVP 以 Windows 10/11 的独立 viewer 为主显示；宿主插件（OpenCode、DeepSeek Harness）是后续适配，不影响 viewer 工作。
+- 本仓库 MVP 以 Windows 10/11 的独立 viewer 为主显示；OpenCode 插件位于 `plugins/opencode`，是可选的 TUI 宿主集成，不影响 viewer 工作；DeepSeek Harness 等其它宿主仍为后续适配。
 
 ## 文档
 
@@ -303,6 +338,7 @@ Skill 的预期行为：
 - [TypeScript SDK](sdk/typescript/README.md)
 - [Python SDK](sdk/python/README.md)
 - [iProgress Skill](skills/iprogress/README.md)
+- [OpenCode 插件](plugins/opencode/README.md)
 - [品牌与 Logo 指南](brand/GUIDELINES.md)
 
 ## 协议
