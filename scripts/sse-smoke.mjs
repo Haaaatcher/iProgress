@@ -56,7 +56,22 @@ try {
                 }),
               });
             }
-            if (eventName === "run" && payload.run_id === runId) return;
+            if (eventName === "run" && payload.run_id === runId) {
+              await fetch(`${base}/v1/events`, {
+                method: "POST",
+                headers,
+                body: JSON.stringify({
+                  version: 1,
+                  event_id: `${runId}-done`,
+                  run_id: runId,
+                  type: "run.completed",
+                  timestamp: new Date().toISOString(),
+                  message: "SSE smoke run complete",
+                  progress: { current: 3, total: 3, unit: "steps" },
+                }),
+              });
+              return;
+            }
           }
           eventName = "";
           data = "";
