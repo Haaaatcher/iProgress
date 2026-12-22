@@ -76,7 +76,7 @@ Skill 的主要职责是**编码约束**，不是事后查询：批量/长任务
 | `iprogress events <id> [--since-seq] [--limit] [--all] --json` | 查询事件历史 |
 | `iprogress snapshot --json` | active run 数与 UI lease 快照 |
 
-`--json` 时 stdout 只包含数据，诊断写 stderr；`events` 默认返回最新 100 条并标记 `truncated`。Skill 负责在写代码时判断是否属于批量任务、选择 SDK 包装、启动服务并做一次结果校验；查询命令只用于验证，不是 Skill 的主能力。最终产物是完整目录 `skills/iprogress/`：`SKILL.md`、`bin/win-x64/`、bundled SDK、`contracts/v1/` 和 `manifest.json`。不提供安装脚本；用户把整个目录复制到 agent 的 skills 根目录即可。
+`--json` 时 stdout 只包含数据，诊断写 stderr；`events` 默认返回最新 100 条并标记 `truncated`。Skill 负责在写代码时判断是否属于批量任务、选择 SDK 包装、启动服务并做一次结果校验；查询命令只用于验证，不是 Skill 的主能力。最终产物是完整目录 `skills/iprogress/`：`SKILL.md`、`bin/win-x64/`、bundled SDK、`contracts/v1/` 和 `manifest.json`。不提供安装脚本；用户通过 `npx skills add Haaaatcher/iProgress --skill iprogress` 从 GitHub 安装，或把整个目录复制到 agent 的 skills 根目录。
 
 ## 事件与运行约束
 

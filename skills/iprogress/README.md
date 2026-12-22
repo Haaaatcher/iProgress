@@ -33,7 +33,13 @@ required.
 
 ## Use
 
-Install from this local directory with the `skills` CLI (Node.js 22.20+):
+Install directly from GitHub with the `skills` CLI (Node.js 22.20+), no clone or build required:
+
+```powershell
+npx skills add Haaaatcher/iProgress --skill iprogress -a opencode -y
+```
+
+Use `-a claude-code` for Claude Code, or add `-g` for a global install. During development, install from this local directory instead:
 
 ```powershell
 npx skills add . --skill iprogress -a opencode -y
