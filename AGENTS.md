@@ -1,7 +1,7 @@
 # Project direction
 
 - Build multilingual progress-reporting SDKs, a local progress service, a read-only CLI, an Agent Skill, and a standalone UI process as the MVP's primary display. Do not add an MCP server.
-- The standalone viewer remains active unless a future host plugin registers a valid UI lease; Claude Code Desktop, OpenCode, and DeepSeek Harness host plugins are future integrations, not MVP dependencies.
+- The standalone viewer remains active unless a future host plugin registers a valid UI lease; OpenCode and DeepSeek Harness host plugins are future integrations, not MVP dependencies.
 - `AGENTS.md` is AI-facing project guidance. Human-facing design documents belong under `docs/`; see `docs/MVP-TECHNICAL-DESIGN.md` for the reviewed MVP direction.
 - The MVP is implemented: Rust workspace under `crates/` (`iprogress-core`, `iprogressd`, `iprogress-cli` with binary `iprogress`, `iprogress-viewer`), TypeScript SDK under `sdk/typescript/`, Python SDK under `sdk/python/`, Skill under `skills/iprogress/`, and shared contract fixtures under `contracts/v1/`.
 - The Skill is the coding-time integration: when a generated program processes a batch, it must use the SDK wrappers (`withRun` / `with_run`), report progress, and ensure the service with `iprogress ensure`. The CLI is only for starting the service and read-only verification; the Skill must not read tokens, call HTTP directly, or use MCP.
